@@ -121,3 +121,77 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: node scripts/github-runner.js
+
+  # ── Buyer panels: the sales hub (self.arizoteam.ir/admin) lists the live ones; each gets its own clock job.
+  list-panels:
+    name: 📋 Buyer panels
+    needs: check-runner
+    if: ${{ !cancelled() && (github.event_name != 'schedule' || needs.check-runner.outputs.should_run == 'true') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      ids: ${{ steps.list.outputs.ids }}
+    steps:
+      - name: 📋 Ask the sales hub which panels are live
+        id: list
+        env:
+          HUB_RUNNER_TOKEN: ${{ secrets.HUB_RUNNER_TOKEN }}
+        run: |
+          ids='[]'
+          if [ -n "$HUB_RUNNER_TOKEN" ]; then
+            ids=$(curl -fsS --retry 3 --max-time 20 -H "Authorization: Bearer $HUB_RUNNER_TOKEN" https://self.arizoteam.ir/api/hub/runners | jq -c '.ids // []') || ids='[]'
+          fi
+          echo "ids=$ids" >> "$GITHUB_OUTPUT"
+          echo "Buyer panels: $ids"
+
+  run-buyer-panel:
+    name: ⏱️ Panel ${{ matrix.id }}
+    needs: list-panels
+    if: ${{ !cancelled() && needs.list-panels.outputs.ids != '[]' && needs.list-panels.outputs.ids != '' }}
+    strategy:
+      fail-fast: false
+      # a free account runs 20 jobs at once; one is the owner's own clock
+      max-parallel: 19
+      matrix:
+        id: ${{ fromJSON(needs.list-panels.outputs.ids) }}
+    concurrency:
+      group: telegram-clock-panel-${{ matrix.id }}
+      cancel-in-progress: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    permissions:
+      contents: read
+
+    steps:
+      - name: 📥 Checkout Repository
+        uses: actions/checkout@v7
+        with:
+          repository: ArizoOwner/Arizo_Self_Core
+          ssh-key: ${{ secrets.CORE_DEPLOY_KEY }}
+
+      - name: 🟢 Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: 'npm'
+
+      - name: 📦 Install Dependencies (Fast Cached)
+        run: npm install --no-audit --no-fund --omit=dev
+
+      - name: 🔑 Get this panel's address and runner secret
+        env:
+          HUB_RUNNER_TOKEN: ${{ secrets.HUB_RUNNER_TOKEN }}
+          PANEL_ID: ${{ matrix.id }}
+        run: |
+          r=$(curl -fsS --retry 3 --max-time 20 -H "Authorization: Bearer $HUB_RUNNER_TOKEN" "https://self.arizoteam.ir/api/hub/runners/$PANEL_ID")
+          secret=$(printf '%s' "$r" | jq -r '.secret')
+          echo "::add-mask::$secret"
+          echo "CLOUDFLARE_URL=$(printf '%s' "$r" | jq -r '.url')" >> "$GITHUB_ENV"
+          echo "RUNNER_SECRET=$secret" >> "$GITHUB_ENV"
+
+      # No GITHUB_TOKEN here: only the owner's clock re-dispatches the workflow, which restarts every panel's job.
+      - name: 🚀 Run Clock Engine for this panel
+        env:
+          API_ID: ${{ secrets.API_ID || '2040' }}
+          API_HASH: ${{ secrets.API_HASH || 'b18441a1ff607e10a989891a5462e627' }}
+        run: node scripts/github-runner.js
