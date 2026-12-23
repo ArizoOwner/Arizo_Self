@@ -1,5 +1,10 @@
 <div align="center">
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/logo-white.svg">
+  <img src="assets/logo-black.svg" width="112" height="112" alt="Arizo logo">
+</picture>
+
 <a href="https://self.arizoteam.ir"><img src="assets/banner.svg" width="100%" alt="Arizo Self: the live Tehran clock in your Telegram name"></a>
 
 [![Website](https://img.shields.io/badge/website-self.arizoteam.ir-6d5cff?style=for-the-badge&labelColor=05040d)](https://self.arizoteam.ir)

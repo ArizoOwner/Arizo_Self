@@ -1,5 +1,10 @@
 <div align="center" dir="rtl">
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/logo-white.svg">
+  <img src="assets/logo-black.svg" width="112" height="112" alt="لوگوی آریزو">
+</picture>
+
 <a href="https://self.arizoteam.ir"><img src="assets/banner.svg" width="100%" alt="آریزو سلف: ساعت زنده‌ی تهران در اسم تلگرام"></a>
 
 [![وب‌سایت](https://img.shields.io/badge/website-self.arizoteam.ir-6d5cff?style=for-the-badge&labelColor=05040d)](https://self.arizoteam.ir)

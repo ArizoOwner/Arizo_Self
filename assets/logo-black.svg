@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 377 377" role="img" aria-label="Arizo">
+  <title>Arizo</title>
+  <defs>
+    <clipPath id="arizo-clip"><circle cx="188.5" cy="187.7" r="185.45"/></clipPath>
+    <mask id="arizo-cuts" maskUnits="userSpaceOnUse" x="0" y="0" width="377" height="377">
+      <rect width="377" height="377" fill="#fff"/>
+      <g fill="#000">
+        <rect x="0" y="193.5" width="165" height="5.5"/>
+        <rect x="85" y="220" width="65" height="5"/>
+        <polygon points="95.8,285 101.3,285 56.06,377 50.56,377"/>
+        <polygon points="258.7,300 264.2,300 293.71,377 288.21,377"/>
+      </g>
+    </mask>
+  </defs>
+  <g clip-path="url(#arizo-clip)" mask="url(#arizo-cuts)" fill="none" stroke="#000">
+    <circle cx="188.5" cy="187.7" r="174.57" stroke-width="21.75"/>
+    <path d="M31.95 390L188.48 71.91L310.34 390" stroke-width="21.7" stroke-miterlimit="10"/>
+    <polygon points="0,199 219.7,199 227.74,220 0,220" fill="#000" stroke="none"/>
+  </g>
+</svg>
