@@ -9,7 +9,7 @@
 
 [![وب‌سایت](https://img.shields.io/badge/website-self.arizoteam.ir-6d5cff?style=for-the-badge&labelColor=05040d)](https://self.arizoteam.ir)
 ![Telegram](https://img.shields.io/badge/Telegram-MTProto-22d3ee?style=for-the-badge&logo=telegram&logoColor=white&labelColor=05040d)
-![24/7](https://img.shields.io/badge/24%2F7-%D8%A8%D8%AF%D9%88%D9%86_%D9%86%D8%B5%D8%A8-e879f9?style=for-the-badge&labelColor=05040d)
+![24/7](https://img.shields.io/badge/24%2F7-no_install-e879f9?style=for-the-badge&labelColor=05040d)
 
 **فارسی** · [English](README.en.md)
 
