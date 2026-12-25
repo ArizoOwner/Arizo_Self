@@ -1,6 +1,6 @@
 <div align="center" dir="rtl">
 
-<a href="https://self.arizoteam.ir"><img src="assets/readme/hero-fa.webp" width="100%" alt="آریزو سلف"></a>
+<a href="https://self.arizoteam.ir"><img src="assets/readme/hero-fa.svg" width="100%" alt="آریزو سلف"></a>
 
 <a href="https://arizoteam.ir"><img src="assets/arizo-team.svg" height="76" alt="پروژه‌ای از آریزو تیم"></a>
 
@@ -13,7 +13,7 @@
 
 **آریزو سلف (Arizo Self) روی اکانت شخصی تلگرامت کار می‌کند.**
 
-<a href="https://self.arizoteam.ir"><img src="assets/readme/button-fa.webp" height="56" alt="دانلود یا باز کردن آریزو سلف"></a>
+<a href="https://self.arizoteam.ir"><img src="assets/readme/button-fa.svg" height="56" alt="دانلود یا باز کردن آریزو سلف"></a>
 
 </div>
 
@@ -86,7 +86,7 @@
 
 <div align="center" dir="rtl">
 
-<a href="https://self.arizoteam.ir"><img src="assets/readme/footer.webp" width="100%" alt="Arizo Team"></a>
+<a href="https://self.arizoteam.ir"><img src="assets/readme/footer.svg" width="100%" alt="Arizo Team"></a>
 
 <sub>© ۲۰۲۶ آریزو تیم. همه‌ی حقوق محفوظ است.</sub>
 

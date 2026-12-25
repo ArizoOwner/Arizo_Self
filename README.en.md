@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://self.arizoteam.ir"><img src="assets/readme/hero-en.webp" width="100%" alt="Arizo Self"></a>
+<a href="https://self.arizoteam.ir"><img src="assets/readme/hero-en.svg" width="100%" alt="Arizo Self"></a>
 
 <a href="https://arizoteam.ir"><img src="assets/arizo-team.svg" height="76" alt="A project by Arizo Team"></a>
 
@@ -13,7 +13,7 @@
 
 **Arizo Self works on your own Telegram account.**
 
-<a href="https://self.arizoteam.ir"><img src="assets/readme/button-en.webp" height="56" alt="Get Arizo Self"></a>
+<a href="https://self.arizoteam.ir"><img src="assets/readme/button-en.svg" height="56" alt="Get Arizo Self"></a>
 
 </div>
 
@@ -82,7 +82,7 @@ Arizo Self is proprietary software; see [LICENSE](LICENSE) and [DISCLAIMER](DISC
 
 <div align="center">
 
-<a href="https://self.arizoteam.ir"><img src="assets/readme/footer.webp" width="100%" alt="Arizo Team"></a>
+<a href="https://self.arizoteam.ir"><img src="assets/readme/footer.svg" width="100%" alt="Arizo Team"></a>
 
 <sub>© 2026 Arizo Team. All rights reserved.</sub>
 
