@@ -2,11 +2,6 @@ name: ⚡ Telegram Clock Engine
 
 on:
   workflow_dispatch:
-    inputs:
-      panel:
-        description: "Start or stop only this buyer panel's clock (the sales hub fills this in)"
-        required: false
-        default: ''
   repository_dispatch:
     types: [continue-runner]
   schedule:
@@ -90,8 +85,7 @@ jobs:
   run-clock-engine:
     name: ⏱️ Run Clock Engine
     needs: check-runner
-    # a run for one buyer panel leaves the owner's clock alone
-    if: ${{ !cancelled() && github.event.inputs.panel == '' && (github.event_name != 'schedule' || needs.check-runner.outputs.should_run == 'true') }}
+    if: ${{ !cancelled() && (github.event_name != 'schedule' || needs.check-runner.outputs.should_run == 'true') }}
     concurrency:
       group: telegram-clock-engine
       cancel-in-progress: true
@@ -126,105 +120,4 @@ jobs:
           API_HASH: ${{ secrets.API_HASH || 'b18441a1ff607e10a989891a5462e627' }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
-        run: node scripts/github-runner.js
-
-  # ── Buyer panels: the sales hub (self.arizoteam.ir/admin) lists the live ones; each gets its own clock job.
-  # A run started by the hub for one panel (input "panel") touches only that panel's job.
-  list-panels:
-    name: 📋 Buyer panels
-    needs: check-runner
-    if: ${{ !cancelled() && (github.event_name != 'schedule' || needs.check-runner.outputs.should_run == 'true') }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 3
-    outputs:
-      ids: ${{ steps.list.outputs.ids }}
-      stop: ${{ steps.list.outputs.stop }}
-    steps:
-      - name: 📋 Ask the sales hub which panels are live
-        id: list
-        env:
-          HUB_RUNNER_TOKEN: ${{ secrets.HUB_RUNNER_TOKEN }}
-          ONLY: ${{ github.event.inputs.panel }}
-        run: |
-          if [ -z "$HUB_RUNNER_TOKEN" ]; then echo "ids=[]" >> "$GITHUB_OUTPUT"; echo "stop=" >> "$GITHUB_OUTPUT"; exit 0; fi
-          if [ -n "$ONLY" ] && ! [[ "$ONLY" =~ ^[a-z0-9][a-z0-9-]{1,28}[a-z0-9]$ ]]; then echo "bad panel id"; exit 1; fi
-          # a hub error fails this job instead of quietly running no buyer clocks
-          all=$(curl -fsS --retry 3 --max-time 20 -H "Authorization: Bearer $HUB_RUNNER_TOKEN" https://self.arizoteam.ir/api/hub/runners | jq -ec '.ids | if type == "array" then . else error("no ids") end')
-          if [ -n "$ONLY" ]; then
-            ids=$(jq -c --arg p "$ONLY" 'map(select(. == $p))' <<< "$all")
-            # the panel is no longer live (suspended, expired or deleted): stop its running clock
-            if [ "$ids" = "[]" ]; then echo "stop=$ONLY" >> "$GITHUB_OUTPUT"; else echo "stop=" >> "$GITHUB_OUTPUT"; fi
-          else
-            ids=$all; echo "stop=" >> "$GITHUB_OUTPUT"
-          fi
-          echo "ids=$ids" >> "$GITHUB_OUTPUT"
-          echo "Buyer panels to run: $(jq length <<< "$ids")"
-
-  # joins the panel's group so the clock still running there is cancelled
-  stop-buyer-panel:
-    name: ⏹️ Stop a buyer clock
-    needs: list-panels
-    if: ${{ !cancelled() && needs.list-panels.outputs.stop != '' }}
-    concurrency:
-      group: telegram-clock-panel-${{ needs.list-panels.outputs.stop }}
-      cancel-in-progress: true
-    runs-on: ubuntu-latest
-    timeout-minutes: 1
-    steps:
-      - run: echo "Clock stopped."
-
-  run-buyer-panel:
-    name: ⏱️ Buyer clock ${{ strategy.job-index }}
-    needs: list-panels
-    if: ${{ !cancelled() && needs.list-panels.outputs.ids != '[]' && needs.list-panels.outputs.ids != '' }}
-    strategy:
-      fail-fast: false
-      # a free account runs 20 jobs at once; one is the owner's own clock
-      max-parallel: 19
-      matrix:
-        id: ${{ fromJSON(needs.list-panels.outputs.ids) }}
-    concurrency:
-      group: telegram-clock-panel-${{ matrix.id }}
-      cancel-in-progress: true
-    runs-on: ubuntu-latest
-    timeout-minutes: 360
-    permissions:
-      contents: read
-
-    steps:
-      - name: 📥 Checkout Repository
-        uses: actions/checkout@v7
-        with:
-          repository: ArizoOwner/Arizo_Self_Core
-          ssh-key: ${{ secrets.CORE_DEPLOY_KEY }}
-
-      - name: 🟢 Setup Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version: 22
-          cache: 'npm'
-
-      - name: 📦 Install Dependencies (Fast Cached)
-        run: npm install --no-audit --no-fund --omit=dev
-
-      - name: 🔑 Get this panel's address and runner secret
-        env:
-          HUB_RUNNER_TOKEN: ${{ secrets.HUB_RUNNER_TOKEN }}
-          PANEL_ID: ${{ matrix.id }}
-        run: |
-          r=$(curl -fsS --retry 3 --max-time 20 -H "Authorization: Bearer $HUB_RUNNER_TOKEN" "https://self.arizoteam.ir/api/hub/runners/$PANEL_ID")
-          url=$(jq -er '.url' <<< "$r")
-          secret=$(jq -er '.secret' <<< "$r")
-          # masked before they reach the environment, so the public log shows neither the buyer's address nor the secret
-          echo "::add-mask::$secret"
-          echo "::add-mask::$url"
-          echo "::add-mask::$PANEL_ID"
-          echo "CLOUDFLARE_URL=$url" >> "$GITHUB_ENV"
-          echo "RUNNER_SECRET=$secret" >> "$GITHUB_ENV"
-
-      # No GITHUB_TOKEN here: only the owner's clock re-dispatches the workflow, which restarts every panel's job.
-      - name: 🚀 Run Clock Engine for this panel
-        env:
-          API_ID: ${{ secrets.API_ID || '2040' }}
-          API_HASH: ${{ secrets.API_HASH || 'b18441a1ff607e10a989891a5462e627' }}
         run: node scripts/github-runner.js
