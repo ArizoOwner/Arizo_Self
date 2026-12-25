@@ -7,6 +7,8 @@
 
 <a href="https://self.arizoteam.ir"><img src="assets/banner.svg" width="100%" alt="آریزو سلف: ساعت زنده‌ی تهران در اسم تلگرام"></a>
 
+<a href="https://arizoteam.ir"><img src="assets/arizo-team.svg" height="76" alt="پروژه‌ای از آریزو تیم"></a>
+
 [![وب‌سایت](https://img.shields.io/badge/website-self.arizoteam.ir-6d5cff?style=for-the-badge&labelColor=05040d)](https://self.arizoteam.ir)
 ![Telegram](https://img.shields.io/badge/Telegram-MTProto-22d3ee?style=for-the-badge&logo=telegram&logoColor=white&labelColor=05040d)
 ![24/7](https://img.shields.io/badge/24%2F7-no_install-e879f9?style=for-the-badge&labelColor=05040d)
