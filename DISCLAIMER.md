@@ -24,7 +24,7 @@ which the service is offered.
 6. **Not affiliated with Telegram.** "Telegram" is a trademark of its owner. This project is
    independent and is not made, endorsed or sponsored by Telegram.
 7. **Name and branding.** The names "Arizo", "Arizo Self" and "Arizo Telegram Self Manager",
-   their logos and the images in `assets/` are the property of ArizoTeam.
+   their logos and the images in `assets/` are the property of Arizo Team.
 8. **No support obligation.** Updates, fixes and answers are given when the authors can, and
    are not promised.
 
@@ -42,6 +42,6 @@ which the service is offered.
 
 ۶. **وابسته به تلگرام نیست.** «Telegram» علامت تجاری صاحبش است. این پروژه مستقل است و توسط تلگرام ساخته، تأیید یا حمایت نشده است.
 
-۷. **نام و برند.** نام‌های «Arizo»، «Arizo Self» و «Arizo Telegram Self Manager»، لوگوها و تصویرهای پوشه‌ی `assets/` متعلق به ArizoTeam است.
+۷. **نام و برند.** نام‌های «Arizo»، «Arizo Self» و «Arizo Telegram Self Manager»، لوگوها و تصویرهای پوشه‌ی `assets/` متعلق به Arizo Team است.
 
 ۸. **تعهد پشتیبانی نیست.** به‌روزرسانی، رفع باگ و پاسخ‌گویی تا جایی که نویسندگان بتوانند انجام می‌شود و تضمین نشده است.
