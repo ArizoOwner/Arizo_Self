@@ -1,34 +1,27 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/logo-white.svg">
-  <img src="assets/logo-black.svg" width="112" height="112" alt="Arizo logo">
-</picture>
-
-<a href="https://self.arizoteam.ir"><img src="assets/banner.svg" width="100%" alt="Arizo Self: the live Tehran clock in your Telegram name"></a>
+<a href="https://self.arizoteam.ir"><img src="assets/readme/hero-en.webp" width="100%" alt="Arizo Self"></a>
 
 <a href="https://arizoteam.ir"><img src="assets/arizo-team.svg" height="76" alt="A project by Arizo Team"></a>
 
-[![Website](https://img.shields.io/badge/website-self.arizoteam.ir-6d5cff?style=for-the-badge&labelColor=05040d)](https://self.arizoteam.ir)
-![Telegram](https://img.shields.io/badge/Telegram-MTProto-22d3ee?style=for-the-badge&logo=telegram&logoColor=white&labelColor=05040d)
-![24/7](https://img.shields.io/badge/24%2F7-no_install-e879f9?style=for-the-badge&labelColor=05040d)
+[![website: self.arizoteam.ir](https://img.shields.io/badge/website-self.arizoteam.ir-fbbf4d?style=for-the-badge&labelColor=0b1222)](https://self.arizoteam.ir)
+![platform: Telegram](https://img.shields.io/badge/platform-Telegram-fbbf4d?style=for-the-badge&labelColor=0b1222&logo=telegram&logoColor=white)
+![built on: MTProto](https://img.shields.io/badge/built%20on-MTProto-fbbf4d?style=for-the-badge&labelColor=0b1222)
+[![license: proprietary](https://img.shields.io/badge/license-proprietary-fbbf4d?style=for-the-badge&labelColor=0b1222)](LICENSE)
 
-[فارسی](README.md) · **English**
+**English** · [فارسی](README.md)
 
-**Arizo Self works on your own Telegram account.** It puts the exact Tehran time in your name at the top of every minute and the Persian date in your bio, keeps deleted and edited messages, saves view-once media before it disappears, and answers with AI while you are away. Nothing to install: sign up and set everything up at [self.arizoteam.ir](https://self.arizoteam.ir).
+**Arizo Self works on your own Telegram account.**
 
-<img src="assets/marquee.svg" width="100%" alt="Atomic clock, ghost mode, anti-delete and anti-edit, view-once saver, two-factor sign-in">
+<a href="https://self.arizoteam.ir"><img src="assets/readme/button-en.webp" height="56" alt="Get Arizo Self"></a>
 
 </div>
 
-### Two ways to use it
+## About
 
-- **As a user:** sign up on [the site](https://self.arizoteam.ir), connect your Telegram account with a code or QR, and turn features on. Subscriptions come as codes from support.
-- **Your own admin panel:** a separate copy that you run. Create subscription codes for your own users, see them, renew or cut them. We set it up; you need no server. Buy it on [the site](https://self.arizoteam.ir/#sell).
+It puts the exact Tehran time in your name at the top of every minute and the Persian date in your bio, keeps deleted and edited messages, saves view-once media before it disappears, and answers with AI while you are away. Nothing to install: sign up and set everything up at [self.arizoteam.ir](https://self.arizoteam.ir).
 
-<div align="center">
-
-<img src="assets/divider.svg" width="100%" alt="">
+## See it in action
 
 <table>
 <tr>
@@ -58,19 +51,22 @@
 </tr>
 </table>
 
-</div>
+## Features
 
-### Features
-
-| | |
+| Feature | What it does |
 |:---|:---|
-| ⏱️ **Clock and date** | Tehran time in your name in 32 fonts, Persian date and occasions in your bio, sleep mode |
-| 🗑️ **Messages** | Keeps deleted and edited messages, saves view-once photos and videos |
-| 👻 **Privacy** | Ghost mode (read without the second tick), mute filter with two-way delete |
-| 🤖 **Assistant** | Away-mode secretary, AI replies, alerts for important chats through a separate bot |
-| 🔐 **Security** | Two-factor sign-in, AES-256 encrypted sessions, encrypted backups |
+| **Clock and date** | Tehran time in your name in 32 fonts, Persian date and occasions in your bio, sleep mode |
+| **Messages** | Keeps deleted and edited messages, saves view-once photos and videos |
+| **Privacy** | Ghost mode (read without the second tick), mute filter with two-way delete |
+| **Assistant** | Away-mode secretary, AI replies, alerts for important chats through a separate bot |
+| **Security** | Two-factor sign-in, AES-256 encrypted sessions, encrypted backups |
 
-### Commands inside Telegram
+## Get started
+
+- **As a user:** sign up on [the site](https://self.arizoteam.ir), connect your Telegram account with a code or QR, and turn features on. Subscriptions come as codes from support.
+- **Your own admin panel:** a separate copy that you run. Create subscription codes for your own users, see them, renew or cut them. We set it up; you need no server. Buy it on [the site](https://self.arizoteam.ir/#sell).
+
+## Commands
 
 | Command | What it does |
 |:---|:---|
@@ -80,12 +76,14 @@
 | `.watch` / `.watch admins` / `.unwatch` | Alerts for this chat, or for admins only, through the alert bot |
 | `/start` · `/test` · `/status` | In the helper bot: menu and Mini App, test message, connection status |
 
+## License
+
+Arizo Self is proprietary software; see [LICENSE](LICENSE) and [DISCLAIMER](DISCLAIMER.md).
+
 <div align="center">
 
-<a href="https://self.arizoteam.ir"><img src="assets/footer.svg" width="100%" alt="self.arizoteam.ir"></a>
+<a href="https://self.arizoteam.ir"><img src="assets/readme/footer.webp" width="100%" alt="Arizo Team"></a>
 
-Sign up, see every feature and buy a panel at **[self.arizoteam.ir](https://self.arizoteam.ir)**.
-
-<sub>© 2026 ArizoTeam. All rights reserved. Arizo Self is proprietary software; see [LICENSE](LICENSE) and [DISCLAIMER](DISCLAIMER.md).</sub>
+<sub>© 2026 Arizo Team. All rights reserved.</sub>
 
 </div>
