@@ -63,8 +63,8 @@ It puts the exact Tehran time in your name at the top of every minute and the Pe
 
 ## Get started
 
-- **As a user:** sign up on [the site](https://self.arizoteam.ir), connect your Telegram account with a code or QR, and turn features on. Subscriptions come as codes from support.
-- **Your own admin panel:** a separate copy that you run. Create subscription codes for your own users, see them, renew or cut them. We set it up; you need no server. Buy it on [the site](https://self.arizoteam.ir/#sell).
+- **As a user:** sign up on [the site](https://self.arizoteam.ir), connect your Telegram account with a code or QR, and turn features on. Buy a subscription code with Toncoin on the [shop page](https://self.arizoteam.ir/buy/).
+- **Your own admin panel:** a separate copy that you run. Create subscription codes for your own users, see them, renew or cut them. Get a license on the [shop page](https://self.arizoteam.ir/buy/?p=panel) and the [setup wizard](https://self.arizoteam.ir/setup/) installs the panel on your own free Cloudflare and GitHub accounts.
 
 ## Commands
 
